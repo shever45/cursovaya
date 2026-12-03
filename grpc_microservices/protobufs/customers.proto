@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package customers;
+
+service CustomersService {
+  rpc GetCustomers (Empty) returns (CustomerList);
+  rpc GetCustomer (CustomerRequest) returns (CustomerResponse);
+}
+
+message Empty {}
+
+message CustomerResponse {
+  int32 id = 1;
+  string name = 2;
+}
+
+message CustomerList {
+  repeated CustomerResponse customers = 1;
+}
+
+message CustomerRequest {
+  int32 customer_id = 1;
+}

@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package orders;
+
+service OrdersService {
+  rpc GetOrders (Empty) returns (OrderList);
+  rpc CreateOrder (CreateOrderRequest) returns (OrderResponse);
+}
+
+message Empty {}
+
+// Запрос на создание заказа (ID еще нет, его присвоит сервер)
+message CreateOrderRequest {
+  int32 product_id = 1;
+  int32 customer_id = 2;
+  int32 quantity = 3;
+}
+
+// Ответ с полной информацией о заказе (уже включает присвоенный ID)
+message OrderResponse {
+  int32 id = 1;
+  int32 product_id = 2;
+  int32 customer_id = 3;
+  int32 quantity = 4;
+}
+
+message OrderList {
+  repeated OrderResponse orders = 1;
+}

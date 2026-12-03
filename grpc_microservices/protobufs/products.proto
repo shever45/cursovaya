@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package products;
+
+// Определение сервиса и его методов
+service ProductsService {
+  // Получить все товары. На вход ничего не подаем (Empty), получаем список
+  rpc GetProducts (Empty) returns (ProductList);
+
+  // Получить один товар по ID
+  rpc GetProduct (ProductRequest) returns (ProductResponse);
+}
+
+// Пустое сообщение для запросов, где не нужны параметры
+message Empty {}
+
+// Структура одного товара
+message ProductResponse {
+  int32 id = 1;
+  string name = 2;
+  float price = 3;
+}
+
+// Список товаров (использует ключевое слово repeated — аналог массива/списка)
+message ProductList {
+  repeated ProductResponse products = 1;
+}
+
+// Запрос товара по его уникальному идентификатору
+message ProductRequest {
+  int32 product_id = 1;
+}
